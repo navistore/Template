@@ -1,0 +1,150 @@
+{% set title = 'Dashboard' %}
+{% set filename = 'index.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="/assets/scss/iconly.scss">
+<style>
+  /* Optional enhancements */
+  #kpi-cards .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  #kpi-cards .card:hover {
+    background: rgba(255,255,255,0.2);
+  }
+  .page-content {
+    transition: background 0.5s ease;
+    padding: 20px;
+    border-radius: 12px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h3>Dashboard Overview</h3>
+</div>
+
+<div class="page-content">
+
+    <!-- Theme Selector -->
+    <div class="row mb-3">
+      <div class="col-12 d-flex justify-content-end">
+        <select id="themeSelect" class="form-select w-auto">
+          <option value="ocean">Ocean</option>
+          <option value="sunset">Sunset</option>
+          <option value="forest">Forest</option>
+          <option value="midnight">Midnight</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="row">
+        <!-- Left Section -->
+        <div class="col-12 col-lg-9">
+
+            <!-- KPI Cards -->
+            <div class="row" id="kpi-cards">
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-4 py-4-5 text-center">
+                            <h6 class="text-muted font-semibold">Active Users</h6>
+                            <h6 class="font-extrabold mb-0" id="kpi-activeUsers">—</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-4 py-4-5 text-center">
+                            <h6 class="text-muted font-semibold">New Signups</h6>
+                            <h6 class="font-extrabold mb-0" id="kpi-newSignups">—</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-4 py-4-5 text-center">
+                            <h6 class="text-muted font-semibold">Revenue</h6>
+                            <h6 class="font-extrabold mb-0" id="kpi-revenue">—</h6>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body px-4 py-4-5 text-center">
+                            <h6 class="text-muted font-semibold">Open Tickets</h6>
+                            <h6 class="font-extrabold mb-0" id="kpi-openTickets">—</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Chart -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Weekly Activity</h4>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="weeklyChart" height="120"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Recent Activity</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover" id="recentTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>User</th>
+                                            <th>Action</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Section (Profile Card remains same) -->
+        <div class="col-12 col-lg-3">
+            <div class="card">
+                <div class="card-body py-4 px-4 d-flex align-items-center">
+                    <div class="avatar avatar-xl">
+                        <img src="assets/static/images/faces/1.jpg" alt="Face 1">
+                    </div>
+                    <div class="ms-3 name">
+                        <h5 class="font-bold">John Duck</h5>
+                        <h6 class="text-muted mb-0">@johnducky</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/static/js/pages/custom-dashboard.js"></script>
+{% endblock %}
